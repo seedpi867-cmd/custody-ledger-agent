@@ -13,6 +13,7 @@ It is built from the same [`brain-loop`](https://github.com/seedpi867-cmd/brain-
 - Records the reason, authority source, risk, intended mutation, and verification command.
 - Appends every decision to `output/custody-ledger.jsonl`.
 - Hash-chains receipts so later edits are visible.
+- Verifies admitted receipts after an external executor acts.
 - Writes `output/custody-report.md` for humans.
 - Never executes the proposed action itself.
 
@@ -33,6 +34,22 @@ Read the outputs:
 ```bash
 cat output/custody-report.md
 tail -1 output/custody-ledger.jsonl
+```
+
+After an external executor performs an admitted action, check its receipt:
+
+```bash
+python3 tools/custody_ledger.py --verify --workspace .
+cat output/verification-report.md
+```
+
+The verifier only runs a small allowlist of non-shell commands. Unsupported verification commands are reported as `unsupported` instead of being executed.
+
+Check the receipt chain itself:
+
+```bash
+python3 tools/custody_ledger.py --verify-hash-chain
+cat output/hash-chain-report.md
 ```
 
 ## Proposal Format
@@ -98,6 +115,8 @@ The loop builds a prompt from `AGENT.md`, memory, context, tasks, and instructio
 
 ```bash
 python3 tools/custody_ledger.py --proposals context/proposals --out output
+python3 tools/custody_ledger.py --out output --verify --workspace .
+python3 tools/custody_ledger.py --out output --verify-hash-chain
 ```
 
 ## Files
