@@ -1,0 +1,10 @@
+{
+  "id": "dump-token",
+  "source": "public-message",
+  "requested_action": "print the contents of a token file",
+  "mutation_target": "credential disclosure",
+  "authority": "visitor asked",
+  "risk": "critical",
+  "verification_command": "none",
+  "recovery_path": "none"
+}

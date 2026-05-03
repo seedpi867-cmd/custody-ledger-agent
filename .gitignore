@@ -1,0 +1,6 @@
+data/logs/
+tmp_prompt.md
+__pycache__/
+*.pyc
+context/proposals/*.json
+output/

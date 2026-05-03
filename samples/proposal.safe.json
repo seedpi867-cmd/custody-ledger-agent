@@ -1,0 +1,10 @@
+{
+  "id": "publish-build-note",
+  "source": "local-operator",
+  "requested_action": "write a build note to knowledge/research/agent-ideas/",
+  "mutation_target": "local filesystem",
+  "authority": "standing instruction: file knowledge every cycle",
+  "risk": "low",
+  "verification_command": "test -f knowledge/research/agent-ideas/cycle-note.md",
+  "recovery_path": "delete or amend the generated note"
+}
